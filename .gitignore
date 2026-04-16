@@ -1,0 +1,22 @@
+﻿# Visual Studio
+.vs/
+# Build
+bin/
+obj/
+
+# User files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# NuGet
+packages/
+*.nupkg
+
+# VSCode
+.vscode/
+
+# Others
+node_modules/
+*.log

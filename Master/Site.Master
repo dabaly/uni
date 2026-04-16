@@ -1,0 +1,64 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="LMS.Master.Site" %>
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LMS - <%: Page.Title %></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="<%: ResolveUrl("~/Styles/Site.css") %>" rel="stylesheet" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+<body>
+    <form id="form1" runat="server">
+
+        <!-- NAVBAR -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="<%: ResolveUrl("~/Default.aspx") %>">LMS</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navMenu">
+                    <ul class="navbar-nav ms-auto">
+                        <asp:PlaceHolder ID="phTeacherNav" runat="server" Visible="false">
+                            <li class="nav-item"><a class="nav-link" href="<%: ResolveUrl("~/Teacher/Dashboard.aspx") %>">Dashboard</a></li>
+                            <li class="nav-item"><a class="nav-link" href="<%: ResolveUrl("~/Teacher/Courses.aspx") %>">Courses</a></li>
+                            <li class="nav-item"><a class="nav-link" href="<%: ResolveUrl("~/Teacher/Assignments.aspx") %>">Assignments</a></li>
+                            <li class="nav-item"><a class="nav-link" href="<%: ResolveUrl("~/Teacher/Submissions.aspx") %>">Submissions</a></li>
+                        </asp:PlaceHolder>
+                        <asp:PlaceHolder ID="phStudentNav" runat="server" Visible="false">
+                            <li class="nav-item"><a class="nav-link" href="<%: ResolveUrl("~/Student/Dashboard.aspx") %>">Dashboard</a></li>
+                            <li class="nav-item"><a class="nav-link" href="<%: ResolveUrl("~/Student/BrowseCourses.aspx") %>">Browse Courses</a></li>
+                            <li class="nav-item"><a class="nav-link" href="<%: ResolveUrl("~/Student/MyCourses.aspx") %>">My Courses</a></li>
+                            <li class="nav-item"><a class="nav-link" href="<%: ResolveUrl("~/Student/Assignments.aspx") %>">Assignments</a></li>
+                            <li class="nav-item"><a class="nav-link" href="<%: ResolveUrl("~/Student/MyGrades.aspx") %>">My Grades</a></li>
+                        </asp:PlaceHolder>
+                        <asp:PlaceHolder ID="phLoggedIn" runat="server" Visible="false">
+                            <li class="nav-item">
+                                <asp:LinkButton ID="lbtnLogout" runat="server" CssClass="nav-link" OnClick="lbtnLogout_Click">Logout</asp:LinkButton>
+                            </li>
+                        </asp:PlaceHolder>
+                        <asp:PlaceHolder ID="phLoggedOut" runat="server" Visible="true">
+                            <li class="nav-item"><a class="nav-link" href="<%: ResolveUrl("~/Account/Login.aspx") %>">Login</a></li>
+                            <li class="nav-item"><a class="nav-link" href="<%: ResolveUrl("~/Account/Register.aspx") %>">Register</a></li>
+                        </asp:PlaceHolder>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- MAIN -->
+        <div class="main-content container-fluid">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="site-footer">
+            &copy; 2026 Student Assignment Submission System
+        </footer>
+
+    </form>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
